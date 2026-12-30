@@ -4,6 +4,8 @@ A collection of workflow utilities for Autodesk Flame.
 
 [Download the latest release](https://github.com/71233/dg-python-scripts/releases/latest)
 
+[Download the latest common installer (v0.7.0)](https://github.com/71233/dg-python-scripts/releases/tag/installer-v0.7.0)
+
 ## Compatibility
 
 - Target: Flame 2025.2 and 2026 releases using CPython 3.11.
@@ -13,7 +15,7 @@ A collection of workflow utilities for Autodesk Flame.
 
 ## Installation
 
-Download the release ZIP, its matching SHA-256 file, and the standalone installer into the same directory. Keep the filenames unchanged. The installer verifies the package before installation.
+Download the core release ZIP, its matching SHA-256 file, and the [current standalone installer](https://github.com/71233/dg-python-scripts/releases/tag/installer-v0.7.0) into the same directory. Keep the filenames unchanged. The installer verifies the package before installation.
 
 Close Flame before installing a new loader. From the download directory:
 
@@ -46,6 +48,8 @@ python3 dgpy_install.py --scope user uninstall --purge
 ```
 
 Use `--scope shared` instead only when intentionally maintaining the Shared installation.
+
+Installer v0.7.0+ also accepts separately distributed compatible add-on ZIPs for check/install/update. To roll back or uninstall an add-on only, specify `--addon ADDON_ID`. The core remains the default target for rollback/uninstall.
 
 ## Distribution
 
