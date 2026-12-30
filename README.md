@@ -30,7 +30,7 @@ User takes priority over Shared. Known old DGpy Shared dispatchers can load the 
 
 ```sh
 python3 dgpy_install.py --scope user status
-python3 dgpy_install.py --scope user update DGpy-v4.0.0.zip
+python3 dgpy_install.py --scope user update DGpy-v4.0.1.zip  # example future release
 python3 dgpy_install.py --scope user rollback 4.0.0
 python3 dgpy_install.py --scope user uninstall --dry-run
 python3 dgpy_install.py --scope user uninstall
