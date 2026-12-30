@@ -20,8 +20,8 @@ Download the core release ZIP, its matching SHA-256 file, and the [current stand
 Close Flame before installing a new loader. From the download directory:
 
 ```sh
-python3 dgpy_install.py --scope user check DGpy-v4.0.0.zip
-python3 dgpy_install.py --scope user install DGpy-v4.0.0.zip
+python3 dgpy_install.py --scope user check DGpy-v4.0.1.zip
+python3 dgpy_install.py --scope user install DGpy-v4.0.1.zip
 ```
 
 Restart Flame. DGpy appears in the appropriate menus. Use **User** scope for a personal installation, which does not require changes to the Shared scope. To install for all users, use `--scope shared` with the appropriate permissions.
@@ -32,8 +32,8 @@ User takes priority over Shared. Known old DGpy Shared dispatchers can load the 
 
 ```sh
 python3 dgpy_install.py --scope user status
-python3 dgpy_install.py --scope user update DGpy-v4.0.1.zip  # example future release
-python3 dgpy_install.py --scope user rollback 4.0.0
+python3 dgpy_install.py --scope user update DGpy-v4.0.2.zip  # example future release
+python3 dgpy_install.py --scope user rollback 4.0.1
 python3 dgpy_install.py --scope user uninstall --dry-run
 python3 dgpy_install.py --scope user uninstall
 ```
@@ -54,3 +54,5 @@ Installer v0.7.0+ also accepts separately distributed compatible add-on ZIPs for
 ## Distribution
 
 This repository contains distribution documentation and release assets, not the development source. The runtime is delivered primarily as CPython bytecode. The installer and minimal entry points remain readable Python. Lucide icon attribution is included in the release ZIP. Studio-specific add-ons are distributed separately.
+
+On Flame 2025, v4.0.1 adapts native menu labels for UI compatibility. Existing custom shortcut assignments from v4.0.0 may need to be assigned again on Flame 2025; Flame 2026 retains its internal shortcut identifiers. Restart Flame after updating the loader.
