@@ -1,58 +1,52 @@
 # DGpy — DG Python Scripts
 
-A collection of workflow utilities for Autodesk Flame.
+Workflow utilities for Autodesk Flame: organize clips and nodes, prepare Batch Groups, edit timelines, and render multiple setups without repetitive manual work.
 
-[Download the latest release](https://github.com/71233/dg-python-scripts/releases/latest)
+Autodesk Flame用のワークフローツール集。クリップ整理、Batch構築、タイムライン編集、連続レンダーなど、繰り返しの操作を効率化します。
 
-[Download the latest common installer (v0.7.0)](https://github.com/71233/dg-python-scripts/releases/tag/installer-v0.7.0)
+## Download / ダウンロード
 
-## Compatibility
+| Package | Download |
+| --- | --- |
+| DGpy Core | [Latest release](https://github.com/71233/dg-python-scripts/releases/latest) |
+| Common installer | [Installer v0.7.0](https://github.com/71233/dg-python-scripts/releases/tag/installer-v0.7.0) |
 
-- Target: Flame 2025.2 and 2026 releases using CPython 3.11.
-- macOS: native smoke test completed for the rebuilt runtime.
-- Rocky Linux: the installer supports Linux; native Flame validation is pending.
-- Python 3.8 or newer is required for the standalone installer. The installed runtime requires Flame's compatible CPython 3.11.
+Download the ZIP, Python installer, and both matching SHA-256 files from **Assets**. The automatically generated GitHub Source code ZIP is not an installable DGpy package.
 
-## Installation
+## Guides / ガイド
 
-Download the core release ZIP, its matching SHA-256 file, and the [current standalone installer](https://github.com/71233/dg-python-scripts/releases/tag/installer-v0.7.0) into the same directory. Keep the filenames unchanged. The installer verifies the package before installation.
+| English | 日本語 |
+| --- | --- |
+| [Install, update, roll back and uninstall](docs/installation.md) | [インストール・更新・削除](docs/ja/installation.md) |
+| [Tool reference and workflow examples](docs/tools.md) | [各ツールの使い方・操作例](docs/ja/tools.md) |
 
-Close Flame before installing a new loader. From the download directory:
+## Quick start
+
+Target: Flame 2025.2 and 2026 using compatible CPython 3.11 on macOS and Rocky Linux. The standalone installer requires Python 3.8 or newer. See the installation guide for checksum verification, Linux interpreter selection, and compatibility notes.
+
+For a personal installation, close Flame, open a terminal in the directory containing the verified files, and run (v4.0.1 example):
 
 ```sh
 python3 dgpy_install.py --scope user check DGpy-v4.0.1.zip
 python3 dgpy_install.py --scope user install DGpy-v4.0.1.zip
 ```
 
-Restart Flame. DGpy appears in the appropriate menus. Use **User** scope for a personal installation, which does not require changes to the Shared scope. To install for all users, use `--scope shared` with the appropriate permissions.
+Restart Flame and choose **DGpy > About**. Right-click a selected clip, sequence, or node to find the context tools.
 
-User takes priority over Shared. Known old DGpy Shared dispatchers can load the new User runtime without modification; coexistence with unknown or relocated legacy hooks needs verification.
+個人で使用する場合は `--scope user` を推奨。共有領域への変更は不要です。詳細は[日本語インストールガイド](docs/ja/installation.md)をご覧ください。
 
-## Maintenance
+## What's included
 
-```sh
-python3 dgpy_install.py --scope user status
-python3 dgpy_install.py --scope user update DGpy-v4.0.2.zip  # example future release
-python3 dgpy_install.py --scope user rollback 4.0.1
-python3 dgpy_install.py --scope user uninstall --dry-run
-python3 dgpy_install.py --scope user uninstall
-```
+- **Organize:** Rename, Color, Go To, Set Start Frame to 1.
+- **Batch:** Create Batch Group, Resize All Clips, Open Batch, Save Setup, Batch Render.
+- **Schematic:** Align, Snap to Grid, Reset Position, Move shortcuts, Comp CG Clips.
+- **Timeline:** sequence render, primary/only-track, cutouts, cutdata, markers, audio tracks, Timewarp marking and Action conform helpers.
+- **Management:** About, Check Plugins Used, Preferences, Reload, Update and Delete Archive TOC.
 
-For updates, select a strictly newer release ZIP. The Update item in the DGpy menu selects a local release package and updates only the active installation scope. A changed loader requires a restart. Rollback uses a previously cached compatible package.
-
-Normal uninstall preserves the selected scope's preferences and add-ons. For complete, permanent removal, close Flame and preview the target first:
-
-```sh
-python3 dgpy_install.py --scope user uninstall --purge --dry-run
-python3 dgpy_install.py --scope user uninstall --purge
-```
-
-Use `--scope shared` instead only when intentionally maintaining the Shared installation.
-
-Installer v0.7.0+ also accepts separately distributed compatible add-on ZIPs for check/install/update. To roll back or uninstall an add-on only, specify `--addon ADDON_ID`. The core remains the default target for rollback/uninstall.
+Tools appear in relevant contexts and are subject to selection and version. Some operations edit or delete timeline elements; review the [tool reference](docs/tools.md) and work on a duplicate first.
 
 ## Distribution
 
-This repository contains distribution documentation and release assets, not the development source. The runtime is delivered primarily as CPython bytecode. The installer and minimal entry points remain readable Python. Lucide icon attribution is included in the release ZIP. Studio-specific add-ons are distributed separately.
+This repository contains the user documentation and release assets, not the development source. The runtime is distributed primarily as CPython bytecode. The installer and minimal entry points are readable Python. Lucide icon attribution is included in the package. Optional add-ons are separate from Core.
 
-On Flame 2025, v4.0.1 adapts native menu labels for UI compatibility. Existing custom shortcut assignments from v4.0.0 may need to be assigned again on Flame 2025; Flame 2026 retains its internal shortcut identifiers. Restart Flame after updating the loader.
+DGpy is a separate workflow toolkit for Autodesk Flame; not an Autodesk product. See the release notes for version-specific changes.
